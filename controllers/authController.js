@@ -15,6 +15,33 @@ exports.register = async (req, res) => {
     }
   );
 };
+exports.getUsers = (req, res) => {
+  
+    db.query("SELECT * FROM users", (err, data) => {
+        if (err) return res.status(500).json(err);
+        return res.json(data);
+    });
+};
+
+exports.deleteUsers = (req, res) => {
+  db.query(
+    "DELETE FROM users WHERE id=?",
+    [req.params.id],
+    () => res.json("users deleted")
+  );
+};
+
+exports.updateUsers = (req, res) => {
+  db.query(
+    "UPDATE users SET name=?, email=?, password=? WHERE id=?",
+    [req.body.name, req.body.email, req.body.password, req.params.id], // ID moved to the end
+    (err) => {
+      if (err) return res.status(500).json(err); // Added error handling
+      return res.json("user updated ");
+    }
+  );
+};
+
 
 exports.login = (req, res) => {
   const { email, password } = req.body;
