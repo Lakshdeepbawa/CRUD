@@ -9,7 +9,7 @@ exports.register = async (req, res) => {
 
   // STOP the error before it happens: check if password exists
   if (!password) {
-    return res.status(400).json("Error: Please provide a password in the request body.");
+    return res.status(400).json("Error: Please provide Full Deatils in the request body.");
   }
 
   try {

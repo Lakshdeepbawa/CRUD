@@ -19,8 +19,8 @@ exports.getPatients = (req, res) => {
 
 exports.updatePatient = (req, res) => {
   db.query(
-    "UPDATE patients SET name=?,age=?,disease=? WHERE id=?",
-    [req.body.name, req.body.age, req.body.disease, req.params.id],
+    "UPDATE patients SET id=?, name=?,age=?,disease=? WHERE id=?",
+    [req.body,req.body.name, req.body.age, req.body.disease, req.params.id],
     () => res.json("Patient updated")
   );
 };
