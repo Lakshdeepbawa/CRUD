@@ -1,16 +1,31 @@
 const router = require("express").Router();
-const { register, login, getUsers, updateUsers, deleteUsers, forgotPassword, resetPassword } = require("../controllers/authController");
+const joiValidation = require("../middleware/joiValidation");
 
-router.post("/register", register);
-router.post("/login", login);
+const {
+  registerSchema,
+  loginSchema,
+  updateUserSchema
+} = require("../validation/docterValidation");
+
+const {
+  register,
+  login,
+  getUsers,
+  updateUsers,
+  deleteUsers,
+  forgotPassword,
+  resetPassword
+} = require("../controllers/authController");
+
+router.post("/register", joiValidation(registerSchema), register);
+router.post("/login", joiValidation(loginSchema), login);
+
 router.get("/", getUsers);
-router.put("/:id", updateUsers);
+
+router.put("/:id", joiValidation(updateUserSchema), updateUsers);
 router.delete("/:id", deleteUsers);
 
-// forgotPassword 
 router.post("/forgot-password", forgotPassword);
-
-// resetPassword 
 router.post("/reset-password/:token", resetPassword);
 
 module.exports = router;
